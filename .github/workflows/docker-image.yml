@@ -10,8 +10,8 @@ jobs:
   build-and-push:
     strategy:
       matrix:
-        version: [14, 15, 16, 17, 18]
-        distribution: [ noble, resolute ]
+        version: [16, 17, 18, 19]
+        distribution: [ trixie  ]
     runs-on: ubuntu-latest
     steps:
     - name: Checkout
