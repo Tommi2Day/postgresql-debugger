@@ -37,13 +37,13 @@ jobs:
         push: true
         tags: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/${{ env.PG_IMAGE }}:${{ matrix.version }}-${{ matrix.distribution }}
     - name: push bookworm to version
-      if: matrix.distribution == 'bookworm'
+      if: matrix.distribution == 'trixie'
       run: |
         docker pull docker.io/${{ secrets.DOCKERHUB_USERNAME }}/${{ env.PG_IMAGE }}:${{ matrix.version }}-${{ matrix.distribution }}
         docker tag docker.io/${{ secrets.DOCKERHUB_USERNAME }}/${{ env.PG_IMAGE }}:${{ matrix.version }}-${{ matrix.distribution }} docker.io/${{ secrets.DOCKERHUB_USERNAME }}/${{ env.PG_IMAGE }}:${{ matrix.version }}
         docker push  docker.io/${{ secrets.DOCKERHUB_USERNAME }}/${{ env.PG_IMAGE }}:${{ matrix.version }}
     - name: tag and push latest
-      if: matrix.version == 16 && matrix.distribution == 'bookworm'
+      if: matrix.version == 16 && matrix.distribution == 'trixi'
       run: |
         docker pull docker.io/${{ secrets.DOCKERHUB_USERNAME }}/${{ env.PG_IMAGE }}:${{ matrix.version }}-${{ matrix.distribution }}
         docker tag docker.io/${{ secrets.DOCKERHUB_USERNAME }}/${{ env.PG_IMAGE }}:${{ matrix.version }}-${{ matrix.distribution }} docker.io/${{ secrets.DOCKERHUB_USERNAME }}/${{ env.PG_IMAGE }}:latest
