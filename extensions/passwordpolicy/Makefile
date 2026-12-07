@@ -12,6 +12,7 @@ REGRESS = passwordpolicy_test
 
 #PG_CPPFLAGS = -DUSE_CRACKLIB '-DCRACKLIB_DICTPATH="/usr/lib/cracklib_dict"'
 PG_CPPFLAGS = -DUSE_CRACKLIB '-DCRACKLIB_DICTPATH="/var/cache/cracklib/cracklib_dict"'
+PG_CFLAGS="-Wno-error=incompatible-pointer-types"
 SHLIB_LINK = -lcrack
 
 PG_CONFIG = pg_config

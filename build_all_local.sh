@@ -2,9 +2,9 @@
 set -euo pipefail
 PUSH=${1:-""}
 PG_IMAGE=postgresql-debugger
-DISTRO=bookworm
+DISTRO=trixie
 DOCKER_USER=${DOCKER_USER:-tommi2day}
-VERSIONS="14 15 16"
+VERSIONS="16 17 18"
 for PG_VERSION in $VERSIONS; do
         echo "Building ${PG_IMAGE}:${PG_VERSION}"
         docker build --build-arg "VERSION=${PG_VERSION}" --build-arg "DISTRO=${DISTRO}" --build-arg "INITDB=./initdb" -t "$DOCKER_USER/$PG_IMAGE:${PG_VERSION}" .

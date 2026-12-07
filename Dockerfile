@@ -1,8 +1,8 @@
-ARG VERSION=16
-ARG DISTRO=bookworm
+ARG VERSION=18
+ARG DISTRO=trixie
 ARG BASE_TAG=${VERSION}-${DISTRO}
 
-FROM postgres:$BASE_TAG as builder
+FROM postgres:$BASE_TAG AS builder
 ARG VERSION=16
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt -y upgrade
