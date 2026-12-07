@@ -15,9 +15,10 @@ based on Dockerfile and scripts provided on https://github.com/ng-galien/idea-pl
 
 ```
 PG_IMAGE=postgresql-debugger
-DISTRO=bookworm
+DISTRO=trixie
 DOCKER_USER=tommi2day
-PG_VERSION=16
+# in trixie supported postgresql versions are 16-18
+PG_VERSION=18
 docker build --build-arg "VERSION=${PG_VERSION}" --build-arg "DISTRO=${DISTRO}" --build-arg "INITDB=./initdb" -t "$DOCKER_USER/$PG_IMAGE:${PG_VERSION}" .
 ```
 This will create Images for Postgresql 16 and init scripts in `./initdb`. see [build_all_local.sh](build_all_local.sh). 
@@ -31,13 +32,14 @@ Use it the same way as the official PostgreSQL image, but use this one. You may 
 
 ```sh
 # simple run
-docker run -p 5514:5432 --name PG16-debug -e POSTGRES_PASSWORD=postgres -d tommi2day/postgresql-debugger:16
+docker run -p 5514:5432 --name PG16-debug -e POSTGRES_PASSWORD=postgres -d tommi2day/postgresql-debugger:18
 ```
 
 a more complete example incl. SSL, persistent data and alternative init  you can find in [run_local.sh](run_local.sh)
 
 ### see also 
 - [Source Repo](https://github.com/tommi2day/postgresql-debugger)
-- IntelliJ [PL/pg SQL Debugger](https://github.com/ng-galien/idea-plpgdebugger) Repo
-- Intellij [Plugin Page](https://plugins.jetbrains.com/plugin/18419-postgresql-debugger)
-- Original Images: [galien0xffffff/postgres-debugger docker](https://hub.docker.com/repository/docker/galien0xffffff/postgres-debugger)
+- [IntelliJ PL/pg SQL Debugger](https://github.com/ng-galien/idea-plpgdebugger)
+- [Intellij Plugin Page](https://plugins.jetbrains.com/plugin/18419-postgresql-debugger)
+- [Postgresql Passwordpolicy Extension](https://github.com/eendroroy/passwordpolicy)
+- [Postgresql PLDebugger Extension](https://github.com/ng-galien/pldebugger)

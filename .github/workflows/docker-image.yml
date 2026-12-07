@@ -10,7 +10,7 @@ jobs:
   build-and-push:
     strategy:
       matrix:
-        version: [16, 17, 18, 19]
+        version: [16, 17, 18]
         distribution: [ trixie  ]
     runs-on: ubuntu-latest
     steps:

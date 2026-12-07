@@ -1,6 +1,5 @@
 passwordpolicy.o
 passwordpolicy.so
-.vagrant
 *.log
 
 test/regression.diffs

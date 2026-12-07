@@ -3,7 +3,7 @@ set -euo pipefail
 
 DEBIAN_FRONTEND=noninteractive
 PG_BIN=/usr/lib/postgresql/$VERSION/bin
-export PATH="$PG_BIN:$PATH" 
+export PATH="$PG_BIN:$PATH"
 export VERSION
 
 # start test db
