@@ -10,8 +10,8 @@ jobs:
   build-and-push:
     strategy:
       matrix:
-        version: [14, 15, 16]
-        distribution: [ bullseye, bookworm ]
+        version: [14, 15, 16, 17, 18]
+        distribution: [ noble, resolute ]
     runs-on: ubuntu-latest
     steps:
     - name: Checkout
